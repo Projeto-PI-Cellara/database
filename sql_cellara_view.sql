@@ -53,3 +53,20 @@ DELIMITER ;
 
 CALL buscarUltimosSoilingLoss();
 
+-- Registros de alertas
+DELIMITER $$
+	CREATE PROCEDURE listarAlertas()
+    BEGIN
+		SELECT
+			s.nome AS setor,
+			ta.nome AS alerta    
+		FROM tipo_alerta ta
+		JOIN soiling_loss sl ON sl.fk_tipo_alerta = ta.id
+		JOIN setor s ON sl.fk_setor = s.id
+		ORDER BY sl.dthr_registro DESC;
+	END$$
+DELIMITER ;
+
+CALL listarAlertas();
+
+
