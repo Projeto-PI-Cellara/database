@@ -78,15 +78,15 @@ CREATE TABLE tipo_alerta (
     nome VARCHAR(45) NOT NULL UNIQUE
 );
 
-CREATE TABLE bloqueamento_luz (
+CREATE TABLE soiling_loss (
 	id INT PRIMARY KEY AUTO_INCREMENT,
 	dthr_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 	valor DECIMAL(5,2) NOT NULL,
 	fk_tipo_alerta TINYINT NULL,
 	fk_setor INT NOT NULL,
-	CONSTRAINT fk_bloqueamento_luz_tipo_alerta
+	CONSTRAINT fk_soiling_loss_tipo_alerta
 		FOREIGN KEY (fk_tipo_alerta) REFERENCES tipo_alerta(id),
-	CONSTRAINT fk_bloqueamento_luz_setor
+	CONSTRAINT fk_soiling_loss_setor
 		FOREIGN KEY (fk_setor) REFERENCES setor(id)
 );
     
@@ -146,3 +146,23 @@ INSERT INTO sensor (fk_setor, fk_tipo) VALUES
 INSERT INTO tipo_alerta (nome) VALUES
 	('atenção'),
     ('crítico');
+    
+INSERT INTO soiling_loss (dthr_registro, valor, fk_tipo_alerta, fk_setor) VALUES
+	('2026-02-27', 1.80, NULL, 1),
+	('2026-03-06', 2.80, NULL, 1),
+	('2026-03-13', 3.80, NULL, 1),
+	('2026-03-20', 4.70, NULL, 1),
+	('2026-03-27', 5.70, 1, 1),
+	('2026-04-03', 6.70, 1, 1),
+	('2026-04-10', 7.70, 1, 1),
+	('2026-04-17', 8.70, 1, 1),
+	('2026-04-24', 9.60, 1, 1),
+	('2026-05-01', 10.60, 2, 1),
+	('2026-05-08', 11.60, 2, 1),
+	('2026-05-10', 1.90, NULL, 1),
+	('2026-05-17', 2.90, NULL, 1),
+	('2026-05-24', 3.90, NULL, 1),
+	('2026-05-27', 4.50, NULL, 1);
+    
+INSERT INTO soiling_loss (dthr_registro, valor, fk_tipo_alerta, fk_setor) VALUES
+	('2026-05-28', 9.30, NULL, 2);
