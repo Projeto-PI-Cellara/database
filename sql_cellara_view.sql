@@ -43,6 +43,21 @@ ORDER BY s.nome, c.dthr_registro, sn.fk_tipo, c.valor DESC;
 
 SELECT * FROM vw_captura_por_tipo;
 
+-- Indicador de recomendação de dias até a próxima limpeza
+-- TRATAR NO BACKEND: calcular a média de aumento de Soiling Loss por dia e usar na fórmula:
+-- QTD_DIAS = (10 - ULTIMO_SOILING_LOSS) / AUMENTO_POR_DIA
+CREATE VIEW vw_sl_pos_limpeza AS
+SELECT
+	s.nome AS setor,
+	sl.valor AS soiling_loss,
+    sl.dthr_registro
+FROM soiling_loss sl
+JOIN setor s ON sl.fk_setor = s.id
+WHERE sl.dthr_registro > s.dthr_ultima_limpeza
+ORDER BY s.nome, sl.dthr_registro;
+
+SELECT * FROM vw_sl_pos_limpeza;
+
 -- Gráfico de Soiling Loss por setor
 DELIMITER $$
 CREATE PROCEDURE listarSoilingLossPorSetor(setor_id INT)
