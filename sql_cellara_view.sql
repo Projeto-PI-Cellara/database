@@ -29,7 +29,8 @@ CALL buscarSoilingLossPorSetor(1);
 -- a potência desperdiçada subtraindo a potência esperada da potência real
 CREATE VIEW vw_captura_por_tipo AS
 SELECT
-	s.nome AS setor,
+	s.id AS setor_id,
+	s.nome AS setor_nome,
     ts.nome AS tipo_sensor,
 	c.valor AS irradiancia,
     c.dthr_registro,
@@ -48,7 +49,8 @@ SELECT * FROM vw_captura_por_tipo;
 -- QTD_DIAS = (10 - ULTIMO_SOILING_LOSS) / AUMENTO_POR_DIA
 CREATE VIEW vw_sl_pos_limpeza AS
 SELECT
-	s.nome AS setor,
+	s.id AS setor_id,
+	s.nome AS setor_nome,
 	sl.valor AS soiling_loss,
     sl.dthr_registro
 FROM soiling_loss sl
@@ -78,6 +80,8 @@ CALL listarSoilingLossPorSetor(1);
 -- Gráfico de último Soiling Loss de todos os setores
 CREATE VIEW vw_ultimos_sl AS
 SELECT
+	s.id AS setor_id,
+    s.nome AS setor_nome,
 	sl.valor
 FROM soiling_loss sl
 JOIN setor s ON sl.fk_setor = s.id
@@ -94,7 +98,8 @@ SELECT * FROM vw_ultimos_sl;
 -- Registros de alertas
 CREATE VIEW vw_registro_alertas AS
 SELECT
-	s.nome AS setor,
+	s.id AS setor_id,
+	s.nome AS setor_nome,
 	ta.nome AS alerta    
 FROM tipo_alerta ta
 JOIN soiling_loss sl ON sl.fk_tipo_alerta = ta.id
