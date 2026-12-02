@@ -36,11 +36,10 @@ SELECT
     c.dthr_registro,
     e.potencia_placa
 FROM captura c
-JOIN sensor sn ON c.fk_sensor = sn.id
-JOIN setor s ON sn.fk_setor = s.id
-JOIN tipo_sensor ts ON sn.fk_tipo = ts.id
+JOIN setor s ON c.fk_setor = s.id
+JOIN tipo_sensor ts ON c.fk_tipo_sensor = ts.id
 JOIN empresa e ON s.fk_empresa = e.id
-ORDER BY s.nome, c.dthr_registro, sn.fk_tipo, c.valor DESC;
+ORDER BY s.nome, c.dthr_registro, c.fk_tipo_sensor, c.valor DESC;
 
 SELECT * FROM vw_captura_por_tipo;
 
