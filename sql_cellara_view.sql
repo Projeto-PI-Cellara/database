@@ -56,7 +56,7 @@ SELECT
 FROM soiling_loss sl
 JOIN setor s ON sl.fk_setor = s.id
 WHERE sl.dthr_registro > s.dthr_ultima_limpeza
-ORDER BY s.nome, sl.dthr_registro;
+ORDER BY s.nome, sl.dthr_registro DESC;
 
 SELECT * FROM vw_sl_pos_limpeza;
 

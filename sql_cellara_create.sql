@@ -510,7 +510,6 @@ INSERT INTO soiling_loss (dthr_registro, valor, fk_tipo_alerta, fk_setor) VALUES
     ('2026-11-29 00:00:00', 7.44, NULL, 1);
     
 INSERT INTO soiling_loss (valor, fk_tipo_alerta, fk_setor) VALUES
-    (4.50, NULL, 1),
     (7.80, NULL, 2),
     (9.60, NULL, 3),
     (3.00, NULL, 4),
