@@ -105,9 +105,9 @@ INSERT INTO usuario (nome, email, senha, administrador, fk_empresa) VALUES
 
 
 INSERT INTO codigo_ativacao (ativo, texto, dthr_criacao, dthr_expiracao, dthr_uso, dthr_exclusao, fk_admin, fk_usuario) VALUES
-    (FALSE, 'ABCDEFGH', '2026-11-24 14:00:00', '2026-11-26 14:00:00', '2026-11-25 14:00:00', NULL, 1, 2),
-	(FALSE, 'ABCDEFGI', '2026-11-25 14:00:00', '2026-11-27 14:00:00', '2026-11-26 14:00:00', NULL, 3, 4),
-	(FALSE, 'ABCDEFGJ', '2026-11-25 14:00:00', '2026-11-27 14:00:00', '2026-11-26 14:00:00', NULL, 5, 6);
+    (TRUE, 'ABCDEFGH', '2026-11-24 14:00:00', '2026-11-26 14:00:00', '2026-11-25 14:00:00', NULL, 1, 2),
+	(TRUE, 'ABCDEFGI', '2026-11-25 14:00:00', '2026-11-27 14:00:00', '2026-11-26 14:00:00', NULL, 3, 4),
+	(TRUE, 'ABCDEFGJ', '2026-11-25 14:00:00', '2026-11-27 14:00:00', '2026-11-26 14:00:00', NULL, 5, 6);
 
 INSERT INTO setor (nome, fk_empresa, dthr_ultima_limpeza) VALUES
     ('A', 1, '2026-11-08 12:00:00'),
