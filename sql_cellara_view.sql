@@ -109,3 +109,25 @@ JOIN setor s ON sl.fk_setor = s.id
 ORDER BY sl.dthr_registro DESC;
 
 SELECT * FROM vw_registro_alertas;
+
+-- View de login de usuário
+CREATE VIEW vw_login_usuario AS
+SELECT u.id AS usuario_id, u.nome, u.email, u.administrador, 
+	u.fk_empresa, e.nome_fantasia, s.id AS setores_ids, s.nome AS setores_nomes 
+FROM usuario u JOIN empresa e ON u.fk_empresa = e.id
+JOIN setor s ON s.fk_empresa = e.id;
+
+SELECT * FROM vw_login_usuario;
+
+-- View para buscar código de ativação
+CREATE VIEW vw_buscar_codigo_ativacao AS
+SELECT 
+	ca.id AS cod_id, 
+	ca.texto, 
+	e.id AS empresa_id
+FROM codigo_ativacao ca
+	JOIN usuario u ON u.id = ca.fk_admin
+	JOIN empresa e ON e.id = u.fk_empresa
+WHERE ca.ativo = true AND u.administrador = true;
+
+SELECT * FROM vw_buscar_codigo_ativacao;
